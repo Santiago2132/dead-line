@@ -1,0 +1,511 @@
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --accent: #0071e3;
+  --border: #d2d2d7;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --surface: #2c2c2e;
+    --text: #f5f5f7;
+    --accent: #0a84ff;
+    --border: #3a3a3c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+/* ── Buttons ── */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7em 1.4em;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgba(0, 113, 227, 0.08);
+  border-color: var(--accent);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: #005bb5 !important;
+}
+
+.btn-secondary {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* ── App shell ── */
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top bar ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ── Toolbar (upload only) ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar input[type="file"] {
+  display: none;
+}
+
+.toolbar label {
+  padding: 0.7em 1.4em;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.toolbar label:hover {
+  background: #005bb5;
+}
+
+/* ── Export tool ── */
+.export-tool {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.export-tool select {
+  padding: 0.6em 1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+/* ── Editor container ── */
+.editor-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: white;
+  border: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .editor-container {
+    background: var(--surface);
+  }
+}
+
+/* ── Video Node ── */
+.video-node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  width: 220px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.video-node:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.video-node video {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  background: #000;
+  pointer-events: none;
+}
+
+.video-node-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-node-badges {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.badge {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+}
+
+.video-node-hint {
+  font-size: 0.6rem;
+  color: #999;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── React Flow handles ── */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--accent) !important;
+  border: 2px solid white !important;
+  box-shadow: 0 0 6px rgba(0, 113, 227, 0.4);
+}
+
+.react-flow__handle-connecting {
+  background: #ff4d4d !important;
+}
+
+/* ── Video Editor Overlay ── */
+.video-editor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.video-editor {
+  background: var(--surface);
+  border-radius: 16px;
+  width: 92%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.video-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-editor-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-editor-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  font-size: 0.85rem;
+  background: transparent !important;
+  border: none !important;
+  color: var(--text);
+}
+
+.video-editor-close:hover {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ── Preview ── */
+.video-editor-preview {
+  padding: 1.25rem 1.5rem 0;
+}
+
+.video-editor-preview video {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.video-editor-playback {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.video-editor-playback button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  font-size: 1rem;
+}
+
+.video-editor-playback span {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: #888;
+}
+
+/* ── Sections ── */
+.video-editor-section {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.video-editor-section h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.video-editor-section select {
+  width: 100%;
+  padding: 0.6em 1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+/* ── Trim Slider ── */
+.trim-slider {
+  position: relative;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.trim-track {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.trim-highlight {
+  position: absolute;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: left 0.05s, width 0.05s;
+}
+
+.trim-slider input[type="range"] {
+  position: absolute;
+  width: 100%;
+  height: 32px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+}
+
+.trim-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: all;
+  cursor: grab;
+}
+
+.trim-slider input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: all;
+  cursor: grab;
+}
+
+.trim-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.25rem;
+}
+
+/* ── Audio Track ── */
+.audio-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.audio-label {
+  font-size: 0.85rem;
+  background: rgba(0, 113, 227, 0.08);
+  padding: 0.4em 0.8em;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.audio-remove {
+  width: 24px;
+  height: 24px;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+}
+
+.audio-remove:hover {
+  background: #ff4d4d !important;
+  color: #fff;
+  border-color: #ff4d4d !important;
+}
+
+.audio-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.audio-volume label {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.audio-volume input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.audio-volume span {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+}
+
+.audio-upload-btn {
+  display: inline-flex;
+  padding: 0.6em 1.2em;
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.audio-upload-btn:hover {
+  background: rgba(0, 113, 227, 0.15);
+}
+
+/* ── Editor Actions ── */
+.video-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
